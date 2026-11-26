@@ -1,0 +1,9 @@
+# Automatisch HTTPS via Let's Encrypt voor het domein uit .env.
+{$DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	reverse_proxy web:3000
+}

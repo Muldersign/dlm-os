@@ -7,7 +7,7 @@ Iedere fase levert een stabiele, bruikbare uitbreiding op. Een fase is pas af al
 | Fase | Inhoud | Inschatting | Status |
 |---|---|---|---|
 | 0 | Product discovery | 1-2 weken | Grotendeels af, open vragen in DECISIONS |
-| 1 | Technisch fundament | 2-3 weken | **Kern gebouwd**, open: Docker, CI, staging, back-ups |
+| 1 | Technisch fundament | 2-3 weken | **Kern gebouwd** + Docker-opzet getest, open: CI, staging, mail |
 | 2 | Centrale klantomgeving | 3-4 weken | **Kern gebouwd**, open: import werkoverzicht, briefingversies |
 | 3 | Interne samenwerking | 3-4 weken | **Kern gebouwd**, open: dagelijkse samenvattingsmail, pilot |
 | → | **Versie 1 live** (fase 1 t/m 3) | ≈ 8-12 weken | |

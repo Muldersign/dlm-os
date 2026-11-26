@@ -1,0 +1,80 @@
+# Productie-opzet De Leo Media OS (docs/DEPLOYMENT.md).
+# Starten:  docker compose up -d --build
+# Vereist een .env naast dit bestand (zie deploy/.env.production.example).
+
+name: dlm-os
+
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dlm_os
+      POSTGRES_USER: dlm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?zet POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dlm -d dlm_os"]
+      interval: 5s
+      retries: 20
+    # Geen poorten naar buiten: de database is alleen intern bereikbaar.
+
+  migrate:
+    build: { context: ., target: tools }
+    command: ["pnpm", "db:migrate:prod"]
+    environment: &appenv
+      DATABASE_URL: postgres://dlm:${POSTGRES_PASSWORD}@db:5432/dlm_os
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?zet BETTER_AUTH_SECRET in .env}
+      BETTER_AUTH_URL: https://${DOMAIN:?zet DOMAIN in .env}
+      REQUIRE_2FA: "true"
+      AUTH_SIGNIN_MAX_PER_15M: ${AUTH_SIGNIN_MAX_PER_15M:-30}
+      TZ: Europe/Amsterdam
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  web:
+    build: { context: ., target: web }
+    restart: unless-stopped
+    environment: *appenv
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  scheduler:
+    build: { context: ., target: tools }
+    restart: unless-stopped
+    environment: *appenv
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web]
+
+  backup:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - ./backups:/backups
+      - ./deploy/backup.sh:/backup.sh:ro
+    entrypoint: ["bash", "/backup.sh"]
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

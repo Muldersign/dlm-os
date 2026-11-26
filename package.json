@@ -13,8 +13,11 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
     "db:seed:config": "tsx --env-file-if-exists=.env.local scripts/seed.ts --config",
-    "jobs:deadlines": "tsx --env-file-if-exists=.env.local scripts/run-deadline-sweep.ts",
-    "e2e": "playwright test --trace off"
+    "jobs:deadlines": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/run-deadline-sweep.ts",
+    "e2e": "playwright test --trace off",
+    "db:migrate:prod": "tsx scripts/migrate.ts",
+    "user:create": "tsx --env-file-if-exists=.env.local scripts/create-user.ts",
+    "scheduler": "tsx --conditions=react-server scripts/scheduler.ts"
   },
   "dependencies": {
     "better-auth": "1.7.28",
