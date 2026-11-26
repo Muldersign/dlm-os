@@ -17,7 +17,8 @@
     "e2e": "playwright test --trace off",
     "db:migrate:prod": "tsx scripts/migrate.ts",
     "user:create": "tsx --env-file-if-exists=.env.local scripts/create-user.ts",
-    "scheduler": "tsx --conditions=react-server scripts/scheduler.ts"
+    "scheduler": "tsx --conditions=react-server scripts/scheduler.ts",
+    "db:demo": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/demo-data.ts"
   },
   "dependencies": {
     "better-auth": "1.7.28",
