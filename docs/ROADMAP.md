@@ -6,10 +6,10 @@ Iedere fase levert een stabiele, bruikbare uitbreiding op. Een fase is pas af al
 
 | Fase | Inhoud | Inschatting | Status |
 |---|---|---|---|
-| 0 | Product discovery | 1-2 weken | **Bezig** |
-| 1 | Technisch fundament | 2-3 weken | Gepland |
-| 2 | Centrale klantomgeving | 3-4 weken | Gepland |
-| 3 | Interne samenwerking | 3-4 weken | Gepland |
+| 0 | Product discovery | 1-2 weken | Grotendeels af, open vragen in DECISIONS |
+| 1 | Technisch fundament | 2-3 weken | **Kern gebouwd**, open: Docker, CI, staging, back-ups |
+| 2 | Centrale klantomgeving | 3-4 weken | **Kern gebouwd**, open: import werkoverzicht, briefingversies |
+| 3 | Interne samenwerking | 3-4 weken | **Kern gebouwd**, open: dagelijkse samenvattingsmail, pilot |
 | → | **Versie 1 live** (fase 1 t/m 3) | ≈ 8-12 weken | |
 | 4 | Workflows, catalogus, werkperiodes, goedkeuringen, onboarding, bestanden | 4-6 weken | |
 | 5 | Persoonlijke werkplek uitgebreid, planning, capaciteit, uren, afwezigheid | 4 weken | |
@@ -32,6 +32,24 @@ Iedere fase levert een stabiele, bruikbare uitbreiding op. Een fase is pas af al
 - [ ] Klikbaar prototype van werkplek, klantomgeving en overdracht, getest met Rianne en Glenn
 
 **Acceptatie:** De Leo Media heeft de productspecificatie van versie 1 goedgekeurd.
+
+## Stand 26-11-2026
+
+| Onderdeel | Status | Bewijs |
+|---|---|---|
+| Inloggen + verplichte 2FA (TOTP, herstelcodes) | Gebouwd | Handmatig te testen; e2e draait met 2FA uit |
+| Rechten server-side | Gebouwd | Integratietests: buitenstaander, projectmanager wisselen, acties op andermans verzoek |
+| Auditlog append-only | Gebouwd | Integratietest: update en delete geweigerd |
+| Klanten, klantkaart, historie, bevestigd | Gebouwd | E2E overdracht stap 1-2 |
+| Diensten, klantteam, contactpersonen, afspraken | Gebouwd | E2E stap 3, A7-scenario |
+| Startklaar per dienst | Gebouwd | E2E: overdracht geweigerd zolang niet startklaar |
+| Werkitems met volledige statusflow | Gebouwd | 15 unit tests + E2E overdracht van begin tot eind |
+| Werklog met snelinvoer | Gebouwd | Unit tests parser, E2E werklog met tijd |
+| Communicatie opsplitsen in opvolgingen | Gebouwd | E2E A7 Carwash (5 opvolgingen, bron terug te vinden) |
+| Inbox, herinnering, escalatie | Gebouwd | Integratietest: escalatie één keer, ook bij dubbel draaien |
+| Dagelijkse samenvattingsmail | Nog niet | Vereist SMTP (Q11) |
+| Import huidig werkoverzicht | Nog niet | Vereist het bestand (Q7) |
+| Docker, CI, staging, back-ups | Nog niet | Vereist hosting (DEC-004) en repository |
 
 ## Fase 1: Technisch fundament
 

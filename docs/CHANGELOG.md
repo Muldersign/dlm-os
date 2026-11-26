@@ -1,5 +1,15 @@
 # Changelog
 
+## 26-11-2026 (middag): eerste werkende versie
+
+- Next.js 16-applicatie met PostgreSQL 16 en Drizzle. Twee migraties: datamodel versie 1 en integriteitsregels (geen cirkelafhankelijkheden, auditlog append-only).
+- Better Auth met verplichte tweestapsverificatie, accounts alleen via beheerder.
+- Schermen: Mijn werkplek, Inbox, Werk & verzoeken (zeven overzichten plus teamoverzicht voor management), werkitem-detail, Klanten, klantdossier met acht tabbladen, Vastleggen (werkitem, werklog, communicatie met opvolgingen), Werklog, Zoeken, Team, Beveiliging.
+- Seed: 12 diensten, klantkaartvelden, startklaar-velden per dienst, testteam, testklanten JAV, A7 en KORST (geen echte voortgang).
+- Tests: 27 unit- en integratietests, 4 end-to-end-scenario's. Alle groen.
+- Tijdens testen gevonden en opgelost: dubbel opslaan van een klantkaartveld (blur plus klik), tijdveld dat 90 minuten weigerde, crash bij ongeldige klant-ID in de URL, te strenge inlogbeperking voor een gedeeld kantoor-IP, dubbele items op de werkplek, twee actieve menu-items tegelijk.
+- Besluiten DEC-003 (genomen), DEC-014 t/m DEC-016 toegevoegd.
+
 ## 26-11-2026
 
 - Fase 0 gestart. Documentatieset aangemaakt: MASTERPLAN, PRODUCT-REQUIREMENTS, ARCHITECTURE, DATABASE, DESIGN-SYSTEM, USER-ROLES, WORKFLOWS, SECURITY, INTEGRATIONS, ROADMAP, DECISIONS, TEST-PLAN, DEPLOYMENT.

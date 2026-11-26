@@ -14,13 +14,7 @@ Laatst bijgewerkt: 26-11-2026 · Status: voorstel, **niets is uitgerold** (wacht
 
 Vereisten: Docker, Node 22 LTS, pnpm.
 
-```bash
-pnpm install
-docker compose up -d     # postgres, minio, mailpit
-pnpm db:migrate
-pnpm db:seed             # alleen testdata
-pnpm dev
-```
+Zie README.md. Een `docker compose`-bestand voor Postgres, opslag en testmail volgt in fase 1 (nog niet aanwezig).
 
 ## 3. Productie-opzet [P]
 

@@ -29,11 +29,24 @@ Een dienst is startklaar als de inhoud van de geaccordeerde offerte en de benodi
 **DEC-009 · 26-11-2026 · genomen**
 Trello wordt niet meer gebruikt. Het huidige werkoverzicht (spreadsheetachtig) wordt bij livegang van versie 1 vervangen. Boekhouding: SnelStart.
 
-## Voorstellen (wachten op akkoord)
+**DEC-003 · 26-11-2026 · genomen (gedelegeerd)**
+Architectuur zoals ARCHITECTURE.md: TypeScript, Next.js 16, PostgreSQL 16, Drizzle, Better Auth, Tailwind. De opdrachtgever gaf opdracht om te bouwen; de stack is daarmee gekozen. Hosting (DEC-004) blijft apart ter beslissing.
 
-**DEC-003 · voorstel · architectuur**
-TypeScript, Next.js, PostgreSQL 16, Drizzle, Better Auth, pg-boss, S3-compatibele opslag, Tailwind + shadcn/ui, Docker. Zie ARCHITECTURE.md.
-*Alternatief:* Supabase-cloud als backend voor snellere start, met hogere leveranciersafhankelijkheid.
+**DEC-014 · 26-11-2026 · genomen**
+Afwijkingen van ARCHITECTURE.md voor versie 1, bewust klein gehouden:
+- Eén Next.js-pakket met mappen `domain/`, `server/`, `app/` in plaats van een monorepo. Splitsen kan later zonder herschrijven.
+- Eigen basiscomponenten (`components/ui.tsx`) met Tailwind-tokens in plaats van de shadcn-CLI. Zelfde principe: broncode in eigen repo.
+- Nog geen pg-boss: herinneringen en escalaties draaien via `pnpm jobs:deadlines` (cron). Idempotent via `dedupe_key`.
+- Nog geen PostgreSQL RLS. Rechten worden server-side afgedwongen in `policy.ts` en de services; RLS volgt bij financiële en HR-tabellen (fase 7).
+- Velden van klantkaart, dienstbriefing en startklaar zijn één configureerbare tabel `field_definitions` (scope klantkaart, startklaar, dienst). Briefingversies en goedkeuring volgen in fase 4.
+
+**DEC-015 · 26-11-2026 · genomen**
+Inlogbeperking per IP: 30 pogingen per 15 minuten (instelbaar). 5 was te streng: het hele kantoor deelt één IP-adres en zou elkaar buitensluiten. Beperking per account volgt.
+
+**DEC-016 · 26-11-2026 · genomen**
+"Wacht op mij" toont alleen werk waar een collega op een reactie of beslissing van jou wacht. Geaccepteerd werk in uitvoering staat in de planning (vandaag, deze week, later). Zo staat niets dubbel op de werkplek.
+
+## Voorstellen (wachten op akkoord)
 
 **DEC-004 · voorstel · hosting**
 Eigen VPS bij een EU-provider (bijv. Hetzner, indicatie € 20 tot € 60 per maand voor productie + staging) met object storage en back-ups bij een tweede provider.
@@ -74,10 +87,10 @@ Gebundeld per onderwerp. Hoe eerder beantwoord, hoe beter fase 1 kan starten.
 
 **Techniek en kosten**
 
-- Q10 · Akkoord op DEC-003 (stack) en DEC-004 (eigen VPS)? Of liever Supabase-cloud voor snelheid?
+- Q10 · Akkoord op DEC-004 (eigen VPS bij een EU-provider)? Nodig voordat versie 1 live kan.
 - Q11 · Gebruiken jullie Microsoft 365 of Google Workspace voor mail en agenda?
 - Q12 · Welke wachtwoordkluis gebruiken jullie (of willen jullie)?
-- Q13 · Wie bouwt: ga ik (Claude) de code schrijven in een repository, met jou als reviewer? Wie beheert de server?
+- Q13 · Beantwoord: Claude bouwt. Open: wie beheert straks de server (updates, back-ups, hersteltest)?
 - Q14 · Lufga-licentie: mag het lettertype in een webapplicatie gebruikt worden?
 - Q15 · Op welke GitHub-account of organisatie komt de repository `dlm-os`?
 
